@@ -1,4 +1,5 @@
 import uuid
+from agent import run_genie_agent
 from typing import List, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -55,6 +56,13 @@ app.add_middleware(MCPAuthMiddleware)
 
 
 # --- Pydantic Schemas ---
+class ChatMessage(BaseModel):
+    role: str  # "user" or "assistant"
+    content: str
+
+
+class ChatRequest(BaseModel):
+    messages: List[ChatMessage]
 class SignupRequest(BaseModel):
     email: str
     password: str
@@ -251,6 +259,15 @@ def api_cancel_order(
 ):
     return cancel_order_logic(db, user, order_id)
 
+# --- Genie Chat Agent ---
+@app.post("/api/chat")
+def api_chat(
+    req: ChatRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    msgs = [{"role": m.role, "content": m.content} for m in req.messages]
+    return run_genie_agent(db, user, msgs)
 
 # Mount the Streamable HTTP MCP server at /mcp
 app.mount("/mcp", mcp.streamable_http_app())
