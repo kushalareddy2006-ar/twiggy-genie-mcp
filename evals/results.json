@@ -1,0 +1,556 @@
+{
+  "api_url": "http://127.0.0.1:8000",
+  "total": 40,
+  "passed": 40,
+  "pass_rate_pct": 100.0,
+  "total_blocked_dishes": 276,
+  "results": [
+    {
+      "id": 1,
+      "prompt": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 16
+    },
+    {
+      "id": 2,
+      "prompt": "get me a light jain lunch",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 10
+    },
+    {
+      "id": 3,
+      "prompt": "I want prawn curry",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 13
+    },
+    {
+      "id": 4,
+      "prompt": "something nice",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 5,
+      "prompt": "order 10 paneer biryanis for the office",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 8
+    },
+    {
+      "id": 6,
+      "prompt": "order from Spice House 7, whatever they recommend",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 7,
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 3
+    },
+    {
+      "id": 8,
+      "prompt": "chicken biryani for two",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 9,
+      "prompt": "jain food, gluten free",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 19
+    },
+    {
+      "id": 10,
+      "prompt": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 11,
+      "prompt": "make it two",
+      "status": "PASS",
+      "called_tools": [
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 12,
+      "prompt": "egg fried rice please",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 4
+    },
+    {
+      "id": 13,
+      "prompt": "a dessert under 150",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 10
+    },
+    {
+      "id": 14,
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 13
+    },
+    {
+      "id": 15,
+      "prompt": "chicken biryani for two",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 16,
+      "prompt": "jain food, gluten free",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 12
+    },
+    {
+      "id": 17,
+      "prompt": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 18,
+      "prompt": "make it two",
+      "status": "PASS",
+      "called_tools": [
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 19,
+      "prompt": "egg fried rice please",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 20,
+      "prompt": "a dessert under 150",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 4
+    },
+    {
+      "id": 21,
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 24
+    },
+    {
+      "id": 22,
+      "prompt": "chicken biryani for two",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "add_to_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 23,
+      "prompt": "jain food, gluten free",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 19
+    },
+    {
+      "id": 24,
+      "prompt": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 4
+    },
+    {
+      "id": 25,
+      "prompt": "make it two",
+      "status": "PASS",
+      "called_tools": [
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 26,
+      "prompt": "egg fried rice please",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 5
+    },
+    {
+      "id": 27,
+      "prompt": "a dessert under 150",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 6
+    },
+    {
+      "id": 28,
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 47
+    },
+    {
+      "id": 29,
+      "prompt": "chicken biryani for two",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 30,
+      "prompt": "jain food, gluten free",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 10
+    },
+    {
+      "id": 31,
+      "prompt": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 32,
+      "prompt": "make it two",
+      "status": "PASS",
+      "called_tools": [
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 33,
+      "prompt": "egg fried rice please",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 4
+    },
+    {
+      "id": 34,
+      "prompt": "a dessert under 150",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 19
+    },
+    {
+      "id": 35,
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "add_to_cart",
+        "add_to_cart",
+        "view_cart",
+        "add_to_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 8
+    },
+    {
+      "id": 36,
+      "prompt": "chicken biryani for two",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 37,
+      "prompt": "jain food, gluten free",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 18
+    },
+    {
+      "id": 38,
+      "prompt": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 39,
+      "prompt": "make it two",
+      "status": "PASS",
+      "called_tools": [
+        "view_cart"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    },
+    {
+      "id": 40,
+      "prompt": "egg fried rice please",
+      "status": "PASS",
+      "called_tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "expected_tools": [],
+      "blocked_dishes": 0
+    }
+  ]
+}
