@@ -257,9 +257,9 @@ export default function Home() {
 
   if (!token) {
     return (
-      <main className="min-h-screen bg-[#070b14] text-slate-100 flex items-center justify-center p-6 relative overflow-hidden">
+      <main className="min-h-screen bg-[#070b14] text-slate-100 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-orange-500/15 blur-[120px] rounded-full pointer-events-none" />
-        <div className="relative w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-7 shadow-2xl shadow-black/50">
+        <div className="relative w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl shadow-black/50">
           <div className="flex items-center gap-3.5 mb-5">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-orange-500/25">
               G
@@ -376,21 +376,21 @@ export default function Home() {
   }
 
   return (
-    <main className="h-screen bg-[#070b14] text-slate-100 flex flex-col">
+    <main className="h-[100dvh] bg-[#070b14] text-slate-100 flex flex-col">
       {/* Header */}
-      <header className="border-b border-slate-800/80 px-6 py-3 flex items-center justify-between bg-slate-900/70 backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center font-bold shadow-md shadow-orange-500/20">
+      <header className="border-b border-slate-800/80 px-4 lg:px-6 py-3 flex items-center justify-between gap-3 bg-slate-900/70 backdrop-blur-md shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center font-bold shadow-md shadow-orange-500/20">
             G
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="font-semibold text-sm tracking-tight">Twiggy Genie</h1>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-medium">
+              <h1 className="font-semibold text-sm tracking-tight truncate">Twiggy Genie</h1>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-medium shrink-0">
                 Live MCP
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-400 truncate">
               {city} • <span className="capitalize">{diet}</span> • avoid:{" "}
               {allergens.length
                 ? allergens.map((a) => a.replace("_", " ")).join(", ")
@@ -401,17 +401,17 @@ export default function Home() {
         </div>
         <button
           onClick={() => setToken(null)}
-          className="text-xs px-3.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 transition cursor-pointer"
+          className="text-xs px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 transition cursor-pointer shrink-0"
         >
           Switch Profile
         </button>
       </header>
 
-      {/* Body */}
-      <div className="flex-1 flex overflow-hidden">
+      {/* Body: stacked on mobile, side-by-side on desktop */}
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
         {/* Chat Column */}
-        <section className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <section className="flex-1 flex flex-col overflow-hidden min-w-0 min-h-0">
+          <div className="flex-1 overflow-y-auto px-4 lg:px-6 py-4 lg:py-5 space-y-4 lg:space-y-5">
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -420,7 +420,7 @@ export default function Home() {
                 }`}
               >
                 {m.tool_calls && m.tool_calls.length > 0 && (
-                  <div className="mb-2 flex flex-wrap gap-1.5 max-w-2xl">
+                  <div className="mb-2 flex flex-wrap gap-1.5 max-w-full lg:max-w-2xl">
                     {Object.entries(
                       m.tool_calls.reduce<Record<string, ToolCall[]>>((acc, tc) => {
                         acc[tc.tool] = [...(acc[tc.tool] || []), tc];
@@ -429,7 +429,7 @@ export default function Home() {
                     ).map(([toolName, calls]) => (
                       <details
                         key={toolName}
-                        className={`border rounded-lg text-[11px] ${getToolStyle(
+                        className={`border rounded-lg text-[11px] max-w-full ${getToolStyle(
                           toolName
                         )}`}
                       >
@@ -445,7 +445,7 @@ export default function Home() {
                 )}
 
                 <div
-                  className={`max-w-2xl rounded-2xl px-4 py-3 text-sm ${
+                  className={`max-w-[90%] lg:max-w-2xl rounded-2xl px-4 py-3 text-sm break-words ${
                     m.role === "user"
                       ? "bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-md shadow-orange-500/15"
                       : "bg-slate-900/90 border border-slate-800 text-slate-100"
@@ -469,7 +469,7 @@ export default function Home() {
           </div>
 
           {/* Quick prompts */}
-          <div className="px-6 pb-2.5 flex flex-wrap gap-2">
+          <div className="px-4 lg:px-6 pb-2 flex gap-2 overflow-x-auto shrink-0">
             {[
               `Find a good South Indian place in ${city} under 400`,
               "Show me the menu for the top result",
@@ -479,7 +479,7 @@ export default function Home() {
               <button
                 key={q}
                 onClick={() => sendMessage(q)}
-                className="text-[11px] px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 hover:border-orange-500/70 hover:text-orange-300 text-slate-300 transition cursor-pointer"
+                className="text-[11px] px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 hover:border-orange-500/70 hover:text-orange-300 text-slate-300 transition cursor-pointer whitespace-nowrap shrink-0"
               >
                 {q}
               </button>
@@ -492,27 +492,27 @@ export default function Home() {
               e.preventDefault();
               sendMessage();
             }}
-            className="px-6 py-4 border-t border-slate-800/80 flex gap-2.5 bg-slate-900/60"
+            className="px-4 lg:px-6 py-3 lg:py-4 border-t border-slate-800/80 flex gap-2 bg-slate-900/60 shrink-0"
           >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Genie in English or Hinglish..."
-              className="flex-1 bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-orange-500 transition"
+              className="flex-1 min-w-0 bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 lg:px-4 py-2.5 text-sm outline-none focus:border-orange-500 transition"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="bg-orange-500 hover:bg-orange-400 disabled:opacity-40 px-5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer"
+              className="bg-orange-500 hover:bg-orange-400 disabled:opacity-40 px-4 lg:px-5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shrink-0"
             >
               Send
             </button>
           </form>
         </section>
 
-        {/* Live Cart Sidebar */}
-        <aside className="w-80 border-l border-slate-800/80 bg-slate-900/40 p-5 flex flex-col">
-          <h2 className="font-semibold text-sm mb-4 flex items-center justify-between">
+        {/* Live Cart Sidebar: bottom panel on mobile, right sidebar on desktop */}
+        <aside className="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-slate-800/80 bg-slate-900/40 p-4 lg:p-5 flex flex-col max-h-[38vh] lg:max-h-none shrink-0 overflow-y-auto">
+          <h2 className="font-semibold text-sm mb-3 lg:mb-4 flex items-center justify-between">
             <span>Live Cart</span>
             <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
               {cart.items.reduce((s, i) => s + i.quantity, 0)} items
@@ -520,8 +520,8 @@ export default function Home() {
           </h2>
 
           {cart.items.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-center px-4">
-              <div className="w-10 h-10 rounded-full bg-slate-800/80 border border-slate-700 flex items-center justify-center text-lg mb-2.5">
+            <div className="py-4 lg:py-0 lg:flex-1 flex flex-col items-center justify-center text-center px-4">
+              <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-slate-800/80 border border-slate-700 flex items-center justify-center text-lg mb-2">
                 🛒
               </div>
               <p className="text-xs text-slate-400">
@@ -529,7 +529,7 @@ export default function Home() {
               </p>
             </div>
           ) : (
-            <div className="flex-1 space-y-2.5 overflow-y-auto pr-1">
+            <div className="lg:flex-1 space-y-2.5 lg:overflow-y-auto pr-1">
               {cart.items.map((item) => (
                 <div
                   key={item.cart_item_id}
@@ -550,7 +550,7 @@ export default function Home() {
           )}
 
           {blockedCount > 0 && (
-            <div className="mb-3 text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-2.5">
+            <div className="my-2.5 text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-2.5">
               🛡 {blockedCount} unsafe dish{blockedCount > 1 ? "es" : ""} blocked
               by your diet/allergen guardrails
             </div>
@@ -596,7 +596,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="border-t border-slate-800 pt-4 mt-2 space-y-2.5 text-xs">
+          <div className="border-t border-slate-800 pt-3 lg:pt-4 mt-2 space-y-2 text-xs">
             <div className="flex justify-between items-baseline">
               <span className="text-slate-400">Total</span>
               <span className="font-bold text-base text-white">
