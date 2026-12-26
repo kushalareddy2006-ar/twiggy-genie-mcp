@@ -1,4 +1,5 @@
 import uuid
+from contextlib import asynccontextmanager
 from agent import run_genie_agent
 from typing import List, Optional
 
@@ -28,7 +29,17 @@ from models import User
 Base.metadata.create_all(bind=engine)
 
 
-app = FastAPI(title="Twiggy Genie API & MCP Server", version="1.0.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(
+    title="Twiggy Genie API & MCP Server",
+    version="1.0.0",
+    lifespan=lifespan,
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -271,5 +282,5 @@ def api_chat(
     msgs = [{"role": m.role, "content": m.content} for m in req.messages]
     return run_genie_agent(db, user, msgs)
 
-# Mount the Streamable HTTP MCP server at /mcp
-app.mount("/mcp", mcp.streamable_http_app())
+# Mount the Streamable HTTP MCP server at root so its internal /mcp route is served at /mcp
+app.mount("/", mcp.streamable_http_app())
