@@ -23,8 +23,10 @@ from database import Base, engine, get_db
 from mcp_server import current_bearer_token, mcp
 from models import User
 
+
 # Create tables on startup
 Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(title="Twiggy Genie API & MCP Server", version="1.0.0")
 
