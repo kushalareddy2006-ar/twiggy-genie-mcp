@@ -40,7 +40,8 @@ python -m venv venv
 # Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn main:app --reload ```
+uvicorn main:app --reload
+```
 
 
 ### 2. Frontend
