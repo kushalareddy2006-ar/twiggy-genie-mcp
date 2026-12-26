@@ -5,7 +5,6 @@ An end-to-end AI food ordering web application built with **FastAPI**, the offic
 ## Live Demo & Endpoints
 - **Frontend (Vercel):** https://twiggy-genie-mcp-phi.vercel.app
 - **Backend API & Docs (Render):** https://twiggy-genie-api-94xd.onrender.com/docs
-- **MCP Server (Streamable HTTP):** https://twiggy-genie-api-94xd.onrender.com/mcp
 - **Repository:** https://github.com/kushalareddy2006-ar/twiggy-genie-mcp
 
 *(Note: The Render free-tier instance spins down after inactivity; the first request may take ~30–50 seconds to wake up.)*
