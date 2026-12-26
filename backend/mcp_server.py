@@ -22,8 +22,15 @@ current_bearer_token: contextvars.ContextVar[Optional[str]] = contextvars.Contex
     "current_bearer_token", default=None
 )
 
-mcp = FastMCP("Twiggy Genie MCP")
+# mcp = FastMCP("Twiggy Genie MCP")
+from mcp.server.transport_security import TransportSecuritySettings
 
+mcp = FastMCP(
+    "Twiggy Genie",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False,
+    ),
+)
 
 def _with_user(fn):
     token = current_bearer_token.get()
